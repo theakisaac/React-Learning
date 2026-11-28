@@ -18,7 +18,12 @@ function WorkWithArray() {
    return (
     <>
 <input onChange={handleSearch} type="text" value={searchText} placeholder="Search Destination" />
-<ul>{listedTrips}</ul>
+{listedTrips.length > 0 ?
+<ul>{listedTrips}</ul> :
+<p>Sorry, No Match!</p>
+
+}
+
     </>
    )
 
