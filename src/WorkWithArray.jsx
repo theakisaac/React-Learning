@@ -1,28 +1,28 @@
 import { useState } from "react";
 
 function WorkWithArray() {
-const [trips, setTrips] = useState(["Zanzibar", "Qatar", "Lebanon", "Cairo"])
 
-const listedTrips = trips.map((trip, index) => {
+    const trips = ["Niger", "Benin", "Nigeria", "Ghana", "Togo", "Ivory Coast", "Senegal"]
+   const [searchText, setSearchText] = useState("");
+   function handleSearch(event) {
+    setSearchText(event.target.value);
+   }
+
+   const filteredTrips = trips.filter((trip) => trip.toLowerCase().includes(searchText.toLowerCase()))
+   const listedTrips = filteredTrips.map((trip, index) => {
     return (
-        <li key={index}>
-            {trip}
-        </li>
+        <li key={index}>{trip}</li>
     )
-}) 
-function addTrip() {
-    setTrips([...trips, "Kenya"])
-}
-    return(
-        <>
-        <ul>
-            {listedTrips}
-        </ul>
-        <button onClick={addTrip}>
-            Add Trip
-        </button>
-        </>
-    );
+   });
+
+   return (
+    <>
+<input onChange={handleSearch} type="text" value={searchText} placeholder="Search Destination" />
+<ul>{listedTrips}</ul>
+    </>
+   )
+
+
 }
 
 export default WorkWithArray;
