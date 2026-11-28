@@ -2,6 +2,8 @@ import Info from "./Info";
 import Counter from "./Counter";
 import ContactForm from "./ContactForm";
 import Testing from "./Testing";
+import WorkWithArray from "./WorkWithArray";
+
 
 function App() {
 
@@ -32,7 +34,7 @@ function App() {
       <ContactForm />
       <Testing title="Exciting Destinations this Summer" trips={summerTrips}/>
             <Testing title="Exciting Destinations this Holiday Season" trips={holidayTrips}/>
-
+            <WorkWithArray />
     </>
   )
 }
