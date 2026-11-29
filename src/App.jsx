@@ -3,6 +3,8 @@ import Counter from "./Counter";
 import ContactForm from "./ContactForm";
 import Testing from "./Testing";
 import WorkWithArray from "./WorkWithArray";
+import Form from "./Form"
+
 
 
 function App() {
@@ -28,7 +30,7 @@ function App() {
 
   return (
     <>
-    
+    <Form />
       <Info isLoggedIn={true} />
       <Counter />
       <ContactForm />
