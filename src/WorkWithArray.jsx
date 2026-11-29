@@ -26,7 +26,7 @@ const travelPackages = [
     const [searchTravel, setSearchTravel] = useState("");
 
     const searchTerm = searchTravel.trim().toLowerCase();
-    const normalizedSearch = searchTerm.replace(/[#\s]/g, "");
+    const normalizedSearch = searchTerm.replace(/[₦,#\s]/g, "");
     const hasSearch = searchTerm !== "";
 
 
@@ -61,7 +61,7 @@ const travelPackages = [
         )
     });
 
-    const visibleTravel = filteredTravel ? sortedTravels : sortedTravels.slice(0, 4)
+    const visibleTravel = hasSearch || filteredTravel ? sortedTravels : sortedTravels.slice(0, 4);
 
     const displayTravels = visibleTravel.map((travelPackage) => {
         return (
@@ -71,7 +71,7 @@ const travelPackages = [
         )
     });
 
-    function handleSearch() {
+    function handleSearch(event) {
                 setSearchTravel(event.target.value)
 
     }
@@ -109,6 +109,7 @@ const travelPackages = [
         setSortTravel("cheapest");
         setTravelAgency("All")
          setFilteredTravel(false)
+         setSearchTravel("")
     }
 
 
@@ -117,7 +118,7 @@ const travelPackages = [
 
         <h1>Search your preferred Travel Packages</h1>
         <input onChange={handleSearch} type="text" value={searchTravel} placeholder="Search Travel Package"/>
-        <p>{searchDestinations}</p>
+    
 
         <h1>Filter your preferred Travel Packages:</h1>
 
@@ -187,14 +188,20 @@ const travelPackages = [
        </button>
 
        <div>
-        { sortedTravels.length > 0 ?
-
+        { visibleTravel.length > 0 ?
+(
         <ul>
             {displayTravels}
-        </ul> :
-        "Sorry, no match found!"
-
-}
+        </ul> 
+) : (
+    <p>
+        {hasSearch ?
+         "Sorry, no match found!" :
+         "Sorry, no packages match your filters"
+        }
+    </p>
+       
+   ) }
        </div>
 
         </>
