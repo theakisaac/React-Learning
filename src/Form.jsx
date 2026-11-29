@@ -13,6 +13,7 @@ function Form() {
     const [error, setError] = useState("");
     const [travelClass, setTravelClass] = useState("");
     const [activities, setActivities] = useState([]);
+    const [agree, setAgree] = useState(false);
 
     function handleSubmit(event) {
         event.preventDefault()
@@ -40,6 +41,11 @@ function Form() {
         if (travelClass === "") {
   setError("Please select your travel class");
   return;
+}
+
+if(!agree) {
+    setError("Please agree to our Terms & Conditions");
+    return;
 }
 
           setError("");
@@ -81,6 +87,10 @@ function Form() {
         } else {
             setActivities(activities.filter((activity) => activity !== value))
         }
+       }
+
+       function handleAgree(event) {
+        setAgree(event.target.checked)
        }
 
     return (
@@ -140,11 +150,16 @@ function Form() {
 
 </div>
    
+   <label>
+    <input checked={agree} onChange={handleAgree} type="checkbox" />
+    Confirm that you agree to the Terms & Conditions   </label>
 
     <p>
 { error && <p>{error}</p>}
+ </p>
+
     <button type="submit">Submit</button>
-    </p>
+   
 
 </form>
         </>
