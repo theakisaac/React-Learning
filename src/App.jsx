@@ -3,7 +3,8 @@ import Counter from "./Counter";
 import ContactForm from "./ContactForm";
 import Testing from "./Testing";
 import WorkWithArray from "./WorkWithArray";
-import Form from "./Form"
+import Form from "./Form";
+import LearningUseEffect from "./LearningUseEffect"
 
 
 
@@ -30,6 +31,7 @@ function App() {
 
   return (
     <>
+    <LearningUseEffect />
     <Form />
       <Info isLoggedIn={true} />
       <Counter />
