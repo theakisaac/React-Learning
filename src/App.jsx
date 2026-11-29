@@ -3,7 +3,7 @@ import Counter from "./Counter";
 import ContactForm from "./ContactForm";
 import Testing from "./Testing";
 import WorkWithArray from "./WorkWithArray";
-import ProductFilters from "./ProductFilters";
+
 
 function App() {
 
@@ -36,7 +36,7 @@ function App() {
             <Testing title="Exciting Destinations this Holiday Season" trips={holidayTrips}/>
             <WorkWithArray />
             
-            <ProductFilters />
+
     </>
   )
 }
