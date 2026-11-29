@@ -6,13 +6,14 @@ const travelPackages = [
         {id: 2, destination: "Lebanon",  continent: "Asia", travelAgency: "Travel with BWW", price: 3000000 },
         {id: 3, destination: "Ghana",  continent: "West Africa", travelAgency: "Travelwings Travels", price: 4000000},
         {id: 4, destination: "Rwanda",  continent: "East Africa", travelAgency: "Wayfare Travels", price: 6000000},
-        {id: 5, destination: "Zambia",  continent: "South Africa", travelAgency: "Travel with BWW", price: 3200000},
+        {id: 5, destination: "Zambia",  continent: "Southern Africa", travelAgency: "Travel with BWW", price: 3200000},
         {id: 6, destination: "Qatar",  continent: "Middle East/Asia", travelAgency: "Travel with BWW", price: 3700000},
-        {id: 7, destination: "South Africa",  continent: "South Africa", travelAgency: "Wayfare Travels", price: 4000000},
+        {id: 7, destination: "South Africa",  continent: "Southern Africa", travelAgency: "Wayfare Travels", price: 4000000},
         {id: 8, destination: "Rwanda",  continent: "East Africa", travelAgency: "Travelwings Travels", price: 1000000},
         {id: 9, destination: "Tanzania", continent: "East Africa", travelAgency: "Wayfare Travels", price: 3400000},
         {id: 10, destination: "Qatar", continent: "Middle East/Asia", travelAgency: "Travelwings Travels", price: 2000000},
-        {id: 11, destination: "Tanzania",  continent: "East Africa", travelAgency: "Travel with BWW", price: 5200000}
+        {id: 11, destination: "Tanzania",  continent: "East Africa", travelAgency: "Travel with BWW", price: 5200000},
+          {id: 12, destination: "Tanzania",  continent: "East Africa", travelAgency: "Travel with BWW", price: 5400000}
 
     ]
 
@@ -20,8 +21,26 @@ const travelPackages = [
     const [continent, setContinent] = useState("All");
     const [maxPrice, setMaxPrice] = useState(7000000);
     const [travelAgency, setTravelAgency] = useState("All");
-    const [sortTravel, setSortTravel] = useState("cheapest")
+    const [sortTravel, setSortTravel] = useState("cheapest");
+    const [filteredTravel, setFilteredTravel] = useState(false);
+    const [searchTravel, setSearchTravel] = useState("");
 
+    const searchTerm = searchTravel.trim().toLowerCase();
+    const normalizedSearch = searchTerm.replace(/[#\s]/g, "");
+    const hasSearch = searchTerm !== "";
+
+
+    const searchDestinations = travelPackages.filter((travelPackage) => {
+        return (
+            travelPackage.destination.toLowerCase().includes(searchTerm) ||
+            travelPackage.continent.toLowerCase().includes(searchTerm) ||
+            travelPackage.travelAgency.toLowerCase().includes(searchTerm) ||
+            String(travelPackage.price).includes(normalizedSearch)
+
+
+
+        )
+    });
 
     const filteredTravels = travelPackages.filter((travelPackage) => {
         return (
@@ -32,7 +51,9 @@ const travelPackages = [
         )
     });
 
-    const sortedTravels = [...filteredTravels].sort((a, b) => {
+    const activeTravel = hasSearch ? searchDestinations : filteredTravels;
+
+    const sortedTravels = [...activeTravel].sort((a, b) => {
         return (
             sortTravel === "cheapest" ?
             a.price - b.price :
@@ -40,33 +61,45 @@ const travelPackages = [
         )
     });
 
-    const displayTravels = sortedTravels.map((travelPackage) => {
+    const visibleTravel = filteredTravel ? sortedTravels : sortedTravels.slice(0, 4)
+
+    const displayTravels = visibleTravel.map((travelPackage) => {
         return (
             <li key={travelPackage.id}>
-                {travelPackage.travelAgency} - {travelPackage.destination} - {travelPackage.continent} - {travelPackage.price}
+                {travelPackage.travelAgency} - {travelPackage.destination} - {travelPackage.continent} - #{travelPackage.price.toLocaleString("en-NG")}
             </li>
         )
     });
 
+    function handleSearch() {
+                setSearchTravel(event.target.value)
+
+    }
+
 
     function handleDestination(event) {
         setDestination(event.target.value)
+        setFilteredTravel(true)
     }
 
     function handleContinent(event) {
         setContinent(event.target.value)
+        setFilteredTravel(true)
     }
 
     function handleMaxPrice(event) {
         setMaxPrice(Number(event.target.value))
+         setFilteredTravel(true)
     }
 
     function handleTravelAgency(event) {
         setTravelAgency(event.target.value)
+         setFilteredTravel(true)
     }
 
     function handleSortTravel(event) {
         setSortTravel(event.target.value)
+         setFilteredTravel(true)
     }
 
     function handleReset() {
@@ -75,11 +108,16 @@ const travelPackages = [
         setMaxPrice(7000000);
         setSortTravel("cheapest");
         setTravelAgency("All")
+         setFilteredTravel(false)
     }
 
 
     return (
         <>
+
+        <h1>Search your preferred Travel Packages</h1>
+        <input onChange={handleSearch} type="text" value={searchTravel} placeholder="Search Travel Package"/>
+        <p>{searchDestinations}</p>
 
         <h1>Filter your preferred Travel Packages:</h1>
 
@@ -87,9 +125,9 @@ const travelPackages = [
         <label>Select Travel Agency</label>
         <select name="travelAgency" id="travelAgency" value={travelAgency} onChange={handleTravelAgency}>
             <option value="All">All Travel Agencies</option>
-            <option value="wayfareTravels">Wayfare Travels</option>
-            <option value="travelWithBWW">Travel with BWW</option>
-            <option value="travelwings">Travelwings Travels</option>
+            <option value="Wayfare Travels">Wayfare Travels</option>
+            <option value="Travel with BWW">Travel with BWW</option>
+            <option value="Travelwings Travels">Travelwings Travels</option>
     
         </select>
        </div>
@@ -112,27 +150,28 @@ const travelPackages = [
         <label>Select Continent</label>
         <select name="continent" id="continent" value={continent} onChange={handleContinent}>
             <option value="All">All Continents</option>
-            <option value="middleEast">Middle East/Asia</option>
+            <option value="Middle East/Asia">Middle East/Asia</option>
             <option value="Asia">Asia</option>
-            <option value="westAfrica">West Africa</option>
-            <option value="eastAfrica">East Africa</option>
-            <option value="southAfrica">South Africa</option>
+            <option value="West Africa">West Africa</option>
+            <option value="East Africa">East Africa</option>
+            <option value="Southern Africa">South Africa</option>
         </select>
        </div>
 
        <div>
         <label>Select Prices</label>
         <select name="price" id="price" value={maxPrice} onChange={handleMaxPrice}>
-            <option value="3000000">#3,000,000</option>
-            <option value="4000000">#4,000,000</option>
-            <option value="6000000">#6,000,000</option>
-            <option value="3200000">#3,200,000</option>
-            <option value="3700000">#3,700,000</option>
-            <option value="4000000">#4,000,000</option>
-            <option value="1000000">#1,000,000</option>
-            <option value="3400000">#3,400,000</option>
-             <option value="2000000">#2,000,000</option>
-            <option value="5200000">#5,200,000</option>
+            <option value="7000000">All prices</option>
+            <option value="3000000">Up to #3,000,000</option>
+            <option value="4000000">Up to #4,000,000</option>
+            <option value="3200000">Up to #3,200,000</option>
+            <option value="6000000">Up to #6,000,000</option>
+            <option value="3700000">Up to #3,700,000</option>
+            <option value="5400000">Up to #5,400,000</option>
+            <option value="1000000">Up to #1,000,000</option>
+            <option value="3400000">Up to #3,400,000</option>
+             <option value="2000000">Up to #2,000,000</option>
+            <option value="5200000">Up to #5,200,000</option>
         </select>
        </div>
 
