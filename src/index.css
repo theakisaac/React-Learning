@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+
+@theme {
+
+      /* Colours */
+  --color-background: #061522;
+  --color-primary: #38BDF8;
+  --color-text: #F5F9FF;
+  --color-muted: #8BA3B8;
+
+
+  /* Typography */
+  --font-sans: "Poppins", sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+
+@layer base {
+  body {
+    @apply bg-background text-text font-sans;
+  }
+}
