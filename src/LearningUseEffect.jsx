@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 
 function LearningUseEffect(){
 const [destination, setDestination] = useState("Rwanda");
+const [count, setCount] = useState(0)
 
 
 useEffect(() => {
-    document.title = destination
+    console.log(destination)
 }, [destination]);
 
     return (
@@ -18,6 +19,9 @@ useEffect(() => {
         <div>
             <button onClick={() => setDestination("Singapore")}>Choose Singapore</button>
         </div>
+
+        <h1>{count}</h1>
+        <button onClick={() => setCount(count + 3)}>Increase Count</button>
         
         </>
     )
