@@ -1,5 +1,5 @@
 import TypingText from  "../Component/TypingText";
-
+import Button from "../Component/Button";
 
 function Hero() {
   return (
@@ -25,27 +25,25 @@ function Hero() {
         </p>
 
         <p className="mb-6 text-sm max-w-xl leading-relaxed text-muted">
-          I'm a self-taught Software Developer, with a background in creative design and digital media. I make
+          I'm a self-taught Software Developer, with a background in Creative Design and Digital Marketing. I make
           functional, intuitive and visually engaging digital products that create a balance between user needs and business goals.
         </p>
         <TypingText />
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            className="rounded-lg bg-primary px-6 py-3 font-semibold text-background transition-colors hover:bg-white"
-          >
-            View My Work
-          </a>
+        
 
-          <a
-            href="#contact"
-            className="rounded-lg border border-muted px-6 py-3 font-semibold text-text transition-colors hover:border-primary hover:text-primary"
-          >
-            Contact Me
-          </a>
-        </div>
+<div className="flex flex-wrap gap-4">
+  <Button href="#projects">
+    View My Work
+  </Button>
+
+  <Button href="#contact" variant="secondary">
+    Contact Me
+  </Button>
+</div>
+
+
       </div>
 
       {/* Right: Profile Photograph */}
