@@ -1,32 +1,34 @@
+import TypingText from  "../Component/TypingText";
+
 
 function Hero() {
   return (
     <section
       id="home"
-      className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
+      className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-15 md:grid-cols-2 md:py-15"
     >
       {/* Left: Introduction */}
       <div>
-        <p className="mb-4 text-xs font-medium tracking-widest text-primary uppercase">
+        {/* <p className="mb-4 text-xs font-medium tracking-widest text-primary uppercase">
           Software Developer & Creative Designer
-        </p>
+        </p> */}
 
-        <h1 className="mb-6 font-display text-2xl font-bold leading-tight md:text-4xl">
+        <h1 className="mb-1 font-display text-base font-bold leading-tight md:text-2xl">
           Hello, I'm <span className="font-sans text-primary">Isaac Akerele</span>.
         </h1>
 
-        <h2 className="mb-1 text-2xl font-semibold leading-tight text-primary md:text-3xl">
-          I'm a developer who judges a book by its cover...
+        <h2 className="mb-1 text-4xl font-semibold leading-tight text-primary md:text-5xl">
+          A developer who judges a book by its cover...
         </h2>
-        <p className="mb-5 max-w-xl leading-relaxed text-text font-bold italic font-display">
+        <p className="mb-5 text-sm max-w-xl leading-relaxed text-text font-bold italic font-display md:text-md">
           Because if the cover does not impress you, what else can?
         </p>
 
-        <p className="mb-8 max-w-xl leading-relaxed text-muted">
-          With a background in creative design and digital media, I'm
-          developing my expertise in frontend development to create
-          functional, intuitive and visually engaging digital products.
+        <p className="mb-6 text-sm max-w-xl leading-relaxed text-muted">
+          I'm a self-taught Software Developer, with a background in creative design and digital media. I make
+          functional, intuitive and visually engaging digital products that create a balance between user needs and business goals.
         </p>
+        <TypingText />
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-4">
