@@ -1,5 +1,5 @@
 import Navbar from "./Component/Navbar";
-
+import Hero from "./Sections/Hero";
 
 
 
@@ -10,6 +10,7 @@ function App() {
     <>
 
   <Navbar />
+  <Hero />
 
 
     </>
