@@ -25,7 +25,7 @@ function Hero() {
         </p>
 
         <p className="mb-6 text-sm max-w-xl leading-relaxed text-muted">
-          I'm a self-taught Software Developer, with a background in Creative Design and Digital Marketing. I make
+          A self-taught Software Developer, with a background in Creative Design and Digital Marketing. I make
           functional, intuitive and visually engaging digital products that create a balance between user needs and business goals.
         </p>
         <TypingText />
@@ -49,7 +49,7 @@ function Hero() {
       {/* Right: Profile Photograph */}
       <div className="flex justify-center md:justify-end">
         <img
-          src="/profile.png"
+          src="./IMG_3833.jpeg"
           alt="Isaac Akerele"
           className="aspect-square w-full max-w-md rounded-2xl border border-muted/20 object-cover"
         />
