@@ -3,6 +3,7 @@ import Hero from "./Sections/Hero";
 import About from "./Sections/About";
 import Skills from "./Sections/Skills";
 import Projects from "./Sections/Projects";
+import Contact from "./Sections/Contact";
 
 
 
@@ -17,6 +18,7 @@ function App() {
   <About />
   <Skills />
   <Projects />
+  <Contact />
 
 
     </>

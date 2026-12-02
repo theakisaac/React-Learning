@@ -5,7 +5,11 @@ const projects = [
     category: "Fashion & Lifestyle",
     description:
       "A fashion and tailoring eCommerce platform that combines online shopping, custom tailoring services and a curated space for style inspiration.",
-    image: "/projects/imperia.png",
+    image: "/projects/img_1.jpg",
+
+     githubUrl: "https://github.com/yourusername/imperia",
+  liveUrl: "https://imperia.com",
+
     features: [
       "Fashion discovery and inspiration",
       "Clothing and accessories shopping",
@@ -18,7 +22,12 @@ const projects = [
     category: "Travel & Discovery",
     description:
       "A travel discovery and comparison platform bringing multiple travel agencies and destinations together to help travellers make informed decisions.",
-    image: "/projects/travelaa.png",
+    image: "/projects/img_2.jpg",
+
+         githubUrl: "https://github.com/yourusername/imperia",
+  liveUrl: "https://imperia.com",
+
+
     features: [
       "Destination discovery and search",
       "Travel agency price comparison",
@@ -31,7 +40,12 @@ const projects = [
     category: "Events & Celebrations",
     description:
       "An event invitation and celebration management platform designed to make organising and celebrating special occasions easier.",
-    image: "/projects/the-celebrant.png",
+    image: "/projects/img_3.jpg",
+
+         githubUrl: "https://github.com/yourusername/imperia",
+  liveUrl: "https://imperia.com",
+
+
     features: [
       "Digital invitations and RSVP",
       "Cash gifting for celebrants",
@@ -91,7 +105,7 @@ function Projects() {
                   </span>
 
                   <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                    Planned Project
+                    Featured Project
                   </span>
                 </div>
 
@@ -122,13 +136,35 @@ function Projects() {
                   </ul>
                 </div>
 
-                {/* Future project links */}
-                <div className="border-t border-muted/20 pt-5">
-                  <p className="text-sm text-muted">
-                    GitHub repository and live demo links will be added
-                    when the application is ready.
-                  </p>
-                </div>
+
+
+                {/* Project Links - Activate when project is completed */}
+
+
+<div className="flex gap-4 border-t border-muted/20 pt-5">
+
+  <a
+    href={project.githubUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex-1 rounded-lg border border-muted px-4 py-3 text-center text-sm font-semibold text-text transition-colors hover:border-primary hover:text-primary"
+  >
+    GitHub
+  </a>
+
+  <a
+    href={project.liveUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="flex-1 rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-white"
+  >
+    Live Demo
+  </a>
+
+</div> 
+
+
+
 
               </div>
             </article>
