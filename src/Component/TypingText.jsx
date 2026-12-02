@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 
 const phrases = [
   "I'm a Software Developer",
-  "I'm a UI/UX Designer",
+  "I'm a Creative Designer",
   "I'm a React Native Developer",
 ];
 
@@ -32,7 +32,7 @@ function TypingText() {
   }, [charIndex, currentPhrase]);
   
 return (
-  <h2 className="mb-7 text-3xl font-semibold text-primary md:text-3xl">
+  <h2 className="mb-5 text-3xl font-semibold text-white md:text-3xl">
     {currentPhrase.slice(0, charIndex)}
 
     <span className="ml-1 inline-block animate-pulse">|</span>

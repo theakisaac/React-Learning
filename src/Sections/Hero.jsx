@@ -17,6 +17,8 @@ function Hero() {
           Hello, I'm <span className="font-sans text-primary">Isaac Akerele</span>.
         </h1>
 
+         <TypingText />
+         
         <h2 className="mb-1 text-4xl font-semibold leading-tight text-primary md:text-5xl">
           A developer who judges a book by its cover...
         </h2>
@@ -28,7 +30,7 @@ function Hero() {
           A self-taught Software Developer, with a background in Creative Design and Digital Marketing. I make
           functional, intuitive and visually engaging digital products that create a balance between user needs and business goals.
         </p>
-        <TypingText />
+       
 
         {/* Action Buttons */}
         
