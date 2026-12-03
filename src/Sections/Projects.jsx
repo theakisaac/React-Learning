@@ -92,6 +92,8 @@ function Projects() {
                 <img
                   src={project.image}
                   alt={`${project.name} web application concept`}
+                  loading="lazy"
+                  
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -147,7 +149,9 @@ function Projects() {
     href={project.githubUrl}
     target="_blank"
     rel="noopener noreferrer"
-    className="flex-1 rounded-lg border border-muted px-4 py-3 text-center text-sm font-semibold text-text transition-colors hover:border-primary hover:text-primary"
+    className="flex-1 rounded-lg border focus-visible:outline-2
+focus-visible:outline-offset-4
+focus-visible:outline-primary border-muted px-4 py-3 text-center text-sm font-semibold text-text transition-colors hover:border-primary hover:text-primary"
   >
     GitHub
   </a>
