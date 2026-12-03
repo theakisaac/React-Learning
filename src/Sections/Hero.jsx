@@ -5,7 +5,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-15 md:grid-cols-2 md:py-15"
+      className="mx-auto grid max-w-6xl grid-cols-1 animated-gradient bg-[radial-gradient(ellipse_at_20%_30%,_#164b6b_0%,_#061522_65%)] px-6 py-20 md:py-28 items-center gap-12 px-6 py-15 md:grid-cols-2 md:py-15"
     >
       {/* Left: Introduction */}
       <div>
@@ -19,7 +19,7 @@ function Hero() {
 
          <TypingText />
          
-        <h2 className="mb-1 text-4xl font-semibold leading-tight text-primary md:text-5xl">
+       <h2 className="bg-gradient-to-r from-primary to-blue-400 bg-clip-text text-3xl font-semibold text-transparent md:text-4xl">
           A developer who judges a book by its cover...
         </h2>
         <p className="mb-5 text-sm max-w-xl leading-relaxed text-text font-bold italic font-display md:text-md">

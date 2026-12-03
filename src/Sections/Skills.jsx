@@ -90,7 +90,7 @@ function Skills() {
         </div>
 
         {/* Skill cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="group rounded-xl border border-muted/20 bg-white/5 p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/5 hover:shadow-[0_8px_25px_rgba(56,189,248,0.08)]">
           {skillGroups.map((group) => (
             <div
               key={group.title}

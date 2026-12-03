@@ -13,7 +13,7 @@ function Button({
       "border border-muted text-text hover:border-primary hover:text-primary",
   };
 
-  const className = `inline-block rounded-lg px-6 py-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]}`;
+  const className = `inline-block rounded-lg px-6 py-3 font-semibold transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_6px_20px_rgba(56,189,248,0.2)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 ${styles[variant]}`;
 
   if (href) {
     return (

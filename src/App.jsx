@@ -5,7 +5,7 @@ import Skills from "./Sections/Skills";
 import Projects from "./Sections/Projects";
 import Contact from "./Sections/Contact";
 import Footer from "./Component/Footer";
-
+import ScrollReveal from "./Component/ScrollReveal";
 
 function App() {
 
@@ -15,9 +15,13 @@ function App() {
 
   <Navbar />
   <Hero />
-  <About />
+
+  <ScrollReveal><About /></ScrollReveal>
+  
   <Skills />
-  <Projects />
+
+  <ScrollReveal> <Projects /></ScrollReveal>
+  <ScrollReveal><Projects /></ScrollReveal>
   <Contact />
   <Footer />
 
