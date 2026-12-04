@@ -5,9 +5,7 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Shared animation classes for mobile navigation links
-  const mobileLink =
-  "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
-
+  
   return (
     <nav className="border-b border-muted/20">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
