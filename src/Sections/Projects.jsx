@@ -1,3 +1,7 @@
+import { motion } from "motion/react";
+
+
+
 
 const projects = [
   {
@@ -56,15 +60,55 @@ const projects = [
 ];
 
 function Projects() {
+
+  const projectCardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 60,
+    rotateX: 8,
+    scale: 0.96,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    scale: 1,
+
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
   return (
     <section
       id="projects"
-      className="border-t border-muted/10 px-6 py-20 md:py-28"
+      className="border-t border-muted/10 px-6 py-10 md:py-10"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* Section heading */}
-        <div className="mb-14 text-center">
+        <motion.div
+  initial={{
+    opacity: 0,
+    y: 30,
+    filter: "blur(10px)",
+  }}
+  whileInView={{
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+  }}
+  viewport={{ once: true, amount: 0.3 }}
+  transition={{
+    duration: 0.1,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="mb-10 text-center"
+>
+
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
             What I'm building
           </p>
@@ -77,14 +121,20 @@ function Projects() {
             Digital products driven by curiosity, creativity and a desire
             to solve real-world problems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Project cards */}
         <div className="group overflow-hidden rounded-xl border border-muted/20 bg-white/5 p-5 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_12px_40px_rgba(56,189,248,0.12)]">
 
           {projects.map((project) => (
-            <article
+            <motion.article
+            
               key={project.name}
+  variants={projectCardVariants}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  style={{ transformPerspective: 1000 }}
               className="group overflow-hidden rounded-2xl border border-muted/20 bg-white/[0.02] transition-all duration-300 hover:-translate-y-2 hover:border-primary/50"
             >
               {/* Project image */}
@@ -171,7 +221,7 @@ focus-visible:outline-primary border-muted px-4 py-3 text-center text-sm font-se
 
 
               </div>
-            </article>
+            </motion.article>
           ))}
 
         </div>

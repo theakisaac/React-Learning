@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+
 
 import {
   SiHtml5,
@@ -66,15 +68,86 @@ function Skills() {
     },
   ];
 
+  const headingVariants = {
+  hidden: {
+    opacity: 0,
+    y: -55,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 2.7,
+      ease: "easeOut",
+    },
+  },
+};
+
+const cardsContainerVariants = {
+  hidden: {
+    opacity: 0,
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 2.7,
+      ease: "easeOut",
+    },
+  },
+};
+
+const iconsContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const iconVariants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.7,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 2.4,
+      ease: "easeOut",
+    },
+  },
+};
+
   return (
     <section
       id="skills"
-      className="border-t border-muted/10 px-6 py-20 md:py-28"
+      className="border-t border-muted/10 px-6 py-10 md:py-18"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* Section heading */}
-        <div className="mb-14">
+        <motion.div variants={headingVariants}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.3 }}
+  className="mb-14">
+
           <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
             What I work with
           </p>
@@ -87,13 +160,18 @@ function Skills() {
             A combination of technical skills and creative experience
             that shapes how I approach building digital products.
           </p>
-        </div>
+        </motion.div>
 
         {/* Skill cards */}
-        <div className="group rounded-xl border border-muted/20 bg-white/5 p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/5 hover:shadow-[0_8px_25px_rgba(56,189,248,0.08)]">
+        <motion.div variants={cardsContainerVariants}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.15 }}
+   className="group rounded-xl border border-muted/20 bg-white/5 p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/5 hover:shadow-[0_8px_25px_rgba(56,189,248,0.08)]">
           {skillGroups.map((group) => (
-            <div
+            <motion.div
               key={group.title}
+               variants={cardVariants}
               className="rounded-xl border border-muted/20 bg-white/2 p-7 transition-colors hover:border-primary/50"
             >
               <h3 className="mb-4 text-xl font-semibold text-text">
@@ -104,13 +182,16 @@ function Skills() {
                 {group.description}
               </p>
 
-              <div className="flex flex-wrap gap-5">
+              <motion.div 
+                variants={iconsContainerVariants}
+                className="flex flex-wrap gap-5">
                 {group.skills.map((skill) => {
                   const Icon = skill.Icon;
 
                   return (
-                    <div
+                    <motion.div
                       key={skill.name}
+                      variants={iconVariants}
                       title={skill.name}
                       aria-label={skill.name}
                       className="flex h-14 w-14 items-center justify-center rounded-lg border border-muted/10 bg-white/3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-white/6"
@@ -120,13 +201,13 @@ function Skills() {
                         color={skill.color}
                         aria-hidden="true"
                       />
-                    </div>
+                    </motion.div>
                   );
                 })}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>
