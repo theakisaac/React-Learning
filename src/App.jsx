@@ -21,7 +21,7 @@ function App() {
   <Skills />
 
   <ScrollReveal> <Projects /></ScrollReveal>
-  <ScrollReveal><Projects /></ScrollReveal>
+
   <Contact />
   <Footer />
 
