@@ -1,3 +1,6 @@
+import { motion } from "motion/react";
+
+
 
 function About() {
   return (
@@ -8,7 +11,12 @@ function About() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-2 md:items-center">
 
         {/* Left: Section Introduction */}
-          <div>
+          <motion.div 
+          initial={{ opacity: 0, x: -60 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.4 }}
+  transition={{ duration: 2, ease: "easeOut" }}
+  >
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">
             Get to know me
           </p>
@@ -16,10 +24,15 @@ function About() {
           <h2 className="font-display text-3xl font-bold text-text md:text-5xl">
             About Me<span className="text-primary">.</span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Right: About Description */}
-        <div>
+        <motion.div
+        initial={{ opacity: 0, x: 40 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.4 }}
+  transition={{ duration: 2, ease: "easeOut" }}
+>
           <p className="mb-4 text-1xl leading-relaxed text-text">
 Great code means nothing if it doesn't solve problems.
           </p>
@@ -35,7 +48,7 @@ My journey into software development started on the other side of the screen. Wi
           <p className="mb-5 text-1xl leading-relaxed text-muted">
             I believe the best digital experiences don't just look good; they work beautifully, solve real problems and leave a lasting impression.
           </p>
-        </div>
+        </motion.div>
 
       </div>
     </section>
