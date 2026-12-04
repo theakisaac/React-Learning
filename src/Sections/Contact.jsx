@@ -1,11 +1,19 @@
+import { motion } from "motion/react";
+
+
 
 function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-muted/10 px-6 py-15 md:py-28"
+      
+  className="border-t border-muted/10 px-6 py-15 md:py-28"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-14 md:grid-cols-2 md:items-start">
+      <motion.div initial={{ opacity: 0, y: -40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.4 }}
+  transition={{ duration: 1, ease: "easeOut" }}
+   className="mx-auto grid max-w-6xl grid-cols-1 gap-14 md:grid-cols-2 md:items-start">
 
         {/* Left Column: Contact Introduction */}
         <div>
@@ -141,7 +149,7 @@ function Contact() {
           </form>
         </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 }

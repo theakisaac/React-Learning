@@ -127,8 +127,8 @@ function Projects() {
         <div className="group overflow-hidden rounded-xl border border-muted/20 bg-white/5 p-5 transition-all duration-500 ease-out hover:-translate-y-2 hover:border-primary/60 hover:shadow-[0_12px_40px_rgba(56,189,248,0.12)]">
 
           {projects.map((project) => (
-            <motion.article
             
+            <motion.article
               key={project.name}
   variants={projectCardVariants}
   initial="hidden"
@@ -138,7 +138,8 @@ function Projects() {
               className="group overflow-hidden rounded-2xl border border-muted/20 bg-white/[0.02] transition-all duration-300 hover:-translate-y-2 hover:border-primary/50"
             >
               {/* Project image */}
-              <div className="aspect-[16/10] overflow-hidden transition-transform duration-700 ease-out group-hover:scale-110 bg-white/[0.04]">
+              <div
+   className="aspect-[16/10] overflow-hidden transition-transform duration-700 ease-out group-hover:scale-110 bg-white/[0.04]">
                 <img
                   src={project.image}
                   alt={`${project.name} web application concept`}
